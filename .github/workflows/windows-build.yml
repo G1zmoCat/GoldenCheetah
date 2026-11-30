@@ -5,6 +5,9 @@ on:
   push:
     branches: [ resistance-3.8 ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-2022
@@ -83,3 +86,12 @@ jobs:
           name: GoldenCheetah-3.8-chart-resistance-win64
           path: dist/*.zip
           retention-days: 30
+
+      - name: Publish as a downloadable release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: chart-resistance-3.8-run${{ github.run_number }}
+          name: GoldenCheetah 3.8 with chart resistance (build ${{ github.run_number }})
+          prerelease: true
+          body: Portable Windows 64-bit build of GoldenCheetah 3.8 plus the chart gradient/load write-back. Unzip and run GoldenCheetah.exe.
+          files: dist/*.zip
