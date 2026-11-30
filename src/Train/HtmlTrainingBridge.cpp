@@ -116,6 +116,16 @@ HtmlTrainingBridge::HtmlTrainingBridge(Context *context, QObject *parent)
     }
 }
 
+void HtmlTrainingBridge::setGradient(double percent)
+{
+    if (m_context) m_context->notifyExternalGradient(percent);
+}
+
+void HtmlTrainingBridge::setLoad(double watts)
+{
+    if (m_context) m_context->notifyExternalLoad(watts);
+}
+
 HtmlTrainingBridge::~HtmlTrainingBridge()
 {
     // m_telemetryThrottle cleaned up by QObject hierarchy

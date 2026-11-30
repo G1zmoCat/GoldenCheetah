@@ -362,6 +362,8 @@ TrainSidebar::TrainSidebar(Context *context) : GcWindow(context), context(contex
     connect(context, SIGNAL(configChanged(qint32)), this, SLOT(configChanged(qint32)));
     connect(context, SIGNAL(selectWorkout(QString)), this, SLOT(selectWorkout(QString)));
     connect(context, SIGNAL(selectWorkout(int)), this, SLOT(selectWorkout(int)));
+    connect(context, SIGNAL(externalGradient(double)), this, SLOT(externalGradient(double)));
+    connect(context, SIGNAL(externalLoad(double)), this, SLOT(externalLoad(double)));
     connect(trainDB, SIGNAL(dataChanged()), this, SLOT(refresh()));
 
     connect(workoutTree->selectionModel(), SIGNAL(selectionChanged(QItemSelection, QItemSelection)), this, SLOT(workoutTreeWidgetSelectionChanged()));
@@ -2871,6 +2873,40 @@ void TrainSidebar::RewindLap()
     if (lapmarker >= 0) context->notifySetNotification(tr("Back Lap.."), 2);
 }
 
+
+// An HTML chart asks for a gradient. Only honoured when a trainer is connected and
+// no workout is loaded, otherwise the workout stays in charge of the resistance.
+void TrainSidebar::externalGradient(double percent)
+{
+    if ((status&RT_CONNECTED) == 0) return;
+    if (context->currentErgFile()) return;
+    if (!std::isfinite(percent)) return;
+
+    if (status&RT_MODE_ERGO) {
+        setStatusFlags(RT_MODE_SPIN);
+        clearStatusFlags(RT_MODE_ERGO);
+        foreach(int dev, activeDevices) Devices[dev].controller->setMode(RT_MODE_SPIN);
+    }
+
+    slope = std::max(-40.0, std::min(40.0, percent));   // same limits as Higher()/Lower()
+    foreach(int dev, activeDevices) Devices[dev].controller->setGradient(slope);
+}
+
+void TrainSidebar::externalLoad(double watts)
+{
+    if ((status&RT_CONNECTED) == 0) return;
+    if (context->currentErgFile()) return;
+    if (!std::isfinite(watts)) return;
+
+    if (!(status&RT_MODE_ERGO)) {
+        setStatusFlags(RT_MODE_ERGO);
+        clearStatusFlags(RT_MODE_SPIN);
+        foreach(int dev, activeDevices) Devices[dev].controller->setMode(RT_MODE_ERGO);
+    }
+
+    load = std::max(0.0, std::min(1500.0, watts));       // same limits as Higher()/Lower()
+    foreach(int dev, activeDevices) Devices[dev].controller->setLoad(load);
+}
 
 // higher load/gradient
 void TrainSidebar::Higher()

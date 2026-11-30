@@ -236,6 +236,9 @@ class Context : public QObject
         void notifyPause() { emit pause(); }
         void notifyStop() { GlobalContext::context()->notifyStop(); emit stop(); }
         void notifySeek(long x) { emit seek(x); }
+        // an HTML chart (or other front end) asks the trainer for a gradient (%) or a load (watts)
+        void notifyExternalGradient(double percent) { emit externalGradient(percent); }
+        void notifyExternalLoad(double watts) { emit externalLoad(watts); }
         void notifyIntensityChanged(int intensity) { emit intensityChanged(intensity); };
 
         void notifySetNotification(const QString &msg, int timeout) { emit setNotification(msg, timeout); };
@@ -371,6 +374,8 @@ class Context : public QObject
         void selectVideoSync(QString); // ask traintool to select this
         void setNow(long);
         void seek(long);
+        void externalGradient(double);
+        void externalLoad(double);
         void newLap();
         void start();
         void unpause();

@@ -1,0 +1,85 @@
+name: Windows build (GoldenCheetah 3.8 + chart resistance)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ resistance-3.8 ]
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt 6.8.3
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: 'qtwebengine qtwebchannel qtpositioning qtmultimedia qtserialport qtcharts qtconnectivity qt5compat qtwebsockets qtimageformats'
+          cache: true
+
+      - name: Get GoldenCheetah Windows libraries and jom
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://github.com/GoldenCheetah/WindowsSDK/releases/download/v0.1.1/gc-ci-libs.zip" -OutFile gc-ci-libs.zip
+          7z x -y gc-ci-libs.zip -oC:\LIBS | Out-Null
+          Invoke-WebRequest "https://download.qt.io/official_releases/jom/jom_1_1_3.zip" -OutFile jom.zip
+          7z x -y jom.zip -oC:\JOM | Out-Null
+          Get-ChildItem C:\LIBS | Select-Object -First 30
+
+      - name: Install GSL (vcpkg)
+        shell: pwsh
+        run: |
+          vcpkg install gsl:x64-windows
+          Get-ChildItem "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\include" | Select-Object -First 5
+
+      - name: Configure (without R and Python, to keep the build simple)
+        shell: pwsh
+        run: |
+          $vcpkg = ($env:VCPKG_INSTALLATION_ROOT -replace '\\','/') + "/installed/x64-windows"
+          $lines = Get-Content appveyor/windows/before_build.ps1
+          $skip = '^\s*Replace-InFile \$gcconfig "#(DEFINES \\\+= GC_WANT_R|DEFINES \\\+= GC_WANT_PYTHON|PYTHONINCLUDES|PYTHONLIBS)'
+          $lines = $lines | Where-Object { $_ -notmatch $skip }
+          $lines = $lines | ForEach-Object { $_ -replace 'c:\\tools\\vcpkg', ($env:VCPKG_INSTALLATION_ROOT) }
+          Set-Content before_build_ci.ps1 $lines
+          ./before_build_ci.ps1
+          Get-Content src\gcconfig.pri | Select-String -NotMatch '^\s*#|^\s*$'
+
+      - name: Build
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" amd64
+          set PATH=C:\JOM;%PATH%
+          qmake.exe build.pro -r -spec win32-msvc
+          if errorlevel 1 exit /b 1
+          jom -j1 sub-qwt
+          if errorlevel 1 exit /b 1
+          jom -j4 sub-src
+          if errorlevel 1 exit /b 1
+
+      - name: Collect runtime files
+        shell: pwsh
+        run: |
+          Set-Location src\release
+          windeployqt --release --no-translations GoldenCheetah.exe
+          Copy-Item "c:\LIBS\10_Precompiled_DLL\usbexpress_3.5.1\USBXpress\USBXpress_API\Host\x64\SiUSBXp.dll" . -ErrorAction SilentlyContinue
+          Copy-Item "c:\LIBS\10_Precompiled_DLL\libsamplerate64\lib\libsamplerate-0.dll" . -ErrorAction SilentlyContinue
+          Copy-Item "$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\bin\gsl*.dll" . -ErrorAction SilentlyContinue
+          Get-ChildItem -Filter *.dll | Measure-Object | Select-Object -ExpandProperty Count
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path src\release\* -DestinationPath dist\GoldenCheetah-3.8-chart-resistance-win64.zip
+          (Get-Item dist\*.zip).Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GoldenCheetah-3.8-chart-resistance-win64
+          path: dist/*.zip
+          retention-days: 30

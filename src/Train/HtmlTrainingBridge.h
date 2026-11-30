@@ -48,6 +48,13 @@ public:
     /// Get planned route as GeoJSON
     Q_INVOKABLE QString getPlannedRoute();
 
+    /// Ask the trainer for a gradient in percent (slope mode). Ignored unless a trainer is
+    /// connected and no workout is loaded, so a chart never fights a course file.
+    Q_INVOKABLE void setGradient(double percent);
+
+    /// Ask the trainer for a load in watts (ERG mode). Same conditions as setGradient().
+    Q_INVOKABLE void setLoad(double watts);
+
 signals:
     /// Emitted ~1Hz with telemetry data
     void telemetry(const QString &json);

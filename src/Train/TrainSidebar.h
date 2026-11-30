@@ -190,6 +190,8 @@ class TrainSidebar : public GcWindow
         void FFwdLap();     // jump forward to next Lap marker
         void RewindLap();   // jump backwards to previous Lap marker
         void Higher();      // set load/gradient higher
+        void externalGradient(double percent); // requested by an HTML chart: slope mode
+        void externalLoad(double watts);       // requested by an HTML chart: ERG mode
         void Lower();       // set load/gradient higher
         void newLap();      // start new Lap!
         void resetLapTimer(); //reset the lap timer
