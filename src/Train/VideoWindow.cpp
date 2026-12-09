@@ -27,6 +27,7 @@
 #include "MeterWidget.h"
 #include "VideoLayoutParser.h"
 #include "HelpWhatsThis.h"
+#include "MainWindow.h"
 
 #include <QMediaMetaData>
 
@@ -39,7 +40,8 @@ public:
 };
 
 VideoWindow::VideoWindow(Context *context)  :
-    GcChartWindow(context), context(context), m_MediaChanged(false), container(nullptr), layoutSelector(NULL)
+    GcChartWindow(context), context(context), m_MediaChanged(false), container(nullptr), layoutSelector(NULL),
+    climbedMeters(0.0), lastClimbAltitude(0.0), lastClimbAltitudeValid(false)
 {
     HelpWhatsThis *helpContents = new HelpWhatsThis(this);
     this->setWhatsThis(helpContents->getWhatsThisText(HelpWhatsThis::ChartTrain_VideoPlayer));
@@ -70,6 +72,11 @@ VideoWindow::VideoWindow(Context *context)  :
     container = wd;
     layout->addWidget(container);
 
+    // Double-click the video to show it full screen (like TTS4), Esc or double-click again to return
+    wd->setToolTip(tr("Double-click for full screen video, Esc to return"));
+    wd->installEventFilter(this);
+    connect(wd, SIGNAL(fullScreenChanged(bool)), this, SLOT(videoFullScreenChanged()));
+
     if (init) {
     // Read the video layouts just to list the names for the layout selector
         readVideoLayout(-1);
@@ -95,6 +102,10 @@ VideoWindow::VideoWindow(Context *context)  :
         QPushButton *resetLayoutBtn = new QPushButton(tr("Reset Meters layout to default"), this);
         resetLayoutBtn->setAutoDefault(false);
         cl->addWidget(resetLayoutBtn);
+        QPushButton *fullScreenBtn = new QPushButton(tr("Full screen video (or double-click the video)"), this);
+        fullScreenBtn->setAutoDefault(false);
+        cl->addWidget(fullScreenBtn);
+        connect(fullScreenBtn, SIGNAL(clicked()), this, SLOT(toggleVideoFullScreen()));
 
         connect(context, SIGNAL(configChanged(qint32)), this, SLOT(layoutChanged()));
         connect(layoutSelector, SIGNAL(currentIndexChanged(int)), this, SLOT(layoutChanged()));
@@ -223,6 +234,59 @@ void VideoWindow::resizeEvent(QResizeEvent * )
     prevPosition = mapToGlobal(pos());
 }
 
+void VideoWindow::toggleVideoFullScreen()
+{
+    if (!wd) return;
+    wd->setFullScreen(!wd->isFullScreen());
+    if (wd->isFullScreen()) {
+        wd->activateWindow();
+        wd->setFocus();
+    }
+}
+
+void VideoWindow::videoFullScreenChanged()
+{
+    // The video widget moved between the chart and its own full screen window.
+    // Re-place the meters once the window manager has finished resizing it,
+    // and raise them so they stay on top of the video.
+    QTimer::singleShot(250, this, [this]() {
+        foreach(MeterWidget* p_meterWidget , m_metersWidget) {
+            p_meterWidget->AdjustSizePos();
+            p_meterWidget->raise();
+        }
+        prevPosition = mapToGlobal(pos());
+    });
+}
+
+bool VideoWindow::eventFilter(QObject *obj, QEvent *event)
+{
+    if (obj == wd) {
+        if (event->type() == QEvent::MouseButtonDblClick) {
+            toggleVideoFullScreen();
+            return true;
+        }
+        if (event->type() == QEvent::KeyPress && wd->isFullScreen()) {
+            QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
+            if (keyEvent->key() == Qt::Key_Escape || keyEvent->key() == Qt::Key_F11) {
+                // leave full screen; Esc must not reach the train sidebar, where it stops the workout
+                wd->setFullScreen(false);
+                return true;
+            }
+            // pass other keys (e.g. Space to pause) on to the main window as usual
+            if (context->mainWindow) QCoreApplication::sendEvent(context->mainWindow, event);
+            return true;
+        }
+    }
+    return GcChartWindow::eventFilter(obj, event);
+}
+
+void VideoWindow::resetClimbing()
+{
+    climbedMeters = 0.0;
+    lastClimbAltitude = 0.0;
+    lastClimbAltitudeValid = false;
+}
+
 void VideoWindow::showEvent(QShowEvent *event)
 {
     GcChartWindow::showEvent(event);
@@ -252,6 +316,8 @@ VideoSyncFilePoint VideoWindow::VideoSyncPointAdjust(const VideoSyncFilePoint& v
 void VideoWindow::startPlayback()
 {
     Lock lock(stateLock);
+
+    resetClimbing();
 
     // open the media object
     float rate = 1.0f;
@@ -399,6 +465,18 @@ void VideoWindow::telemetryUpdate(const RealtimeData &rtd)
     
     bool metric = GlobalContext::context()->useMetricUnits;
 
+    // Keep a running total of the altitude gained (only meaningful for slope/route workouts)
+    if (rtd.mode != ErgFileFormat::erg && rtd.mode != ErgFileFormat::mrc) {
+        double altitude = rtd.getAltitude();
+        if (lastClimbAltitudeValid) {
+            double delta = altitude - lastClimbAltitude;
+            // ignore big jumps, which come from seeking/rewinding rather than riding
+            if (delta > 0.0 && delta < 10.0) climbedMeters += delta;
+        }
+        lastClimbAltitude = altitude;
+        lastClimbAltitudeValid = true;
+    }
+
     foreach(MeterWidget* p_meterWidget , m_metersWidget)
     {
         QString myQstr1 = p_meterWidget->Source();
@@ -491,6 +569,12 @@ void VideoWindow::telemetryUpdate(const RealtimeData &rtd)
             p_meterWidget->Value =  rtd.getAltitude() * (metric ? 1.0 : FEET_PER_METER);
             p_meterWidget->Text = QString::number((int)p_meterWidget->Value).rightJustified(p_meterWidget->textWidth);
             p_meterWidget->AltText = (metric ? tr(" m") : tr(" feet")) + p_meterWidget->AltTextSuffix;
+        }
+        else if (p_meterWidget->Source() == QString("Climbing"))
+        {
+            p_meterWidget->Value = climbedMeters * (metric ? 1.0 : FEET_PER_METER);
+            p_meterWidget->Text = QString::number((int)p_meterWidget->Value).rightJustified(p_meterWidget->textWidth);
+            p_meterWidget->AltText = (metric ? tr(" m climbed") : tr(" ft climbed")) + p_meterWidget->AltTextSuffix;
         }
         else if (p_meterWidget->Source() == QString("HRM"))
         {
