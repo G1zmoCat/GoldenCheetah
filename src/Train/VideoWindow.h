@@ -256,6 +256,8 @@ class VideoWindow : public GcChartWindow
         void seekPlayback(long ms);
         void mediaSelected(QString filename);
         bool hasActiveVideo() const;
+        void toggleVideoFullScreen();
+        void videoFullScreenChanged();
 
     protected:
 
@@ -263,6 +265,7 @@ class VideoWindow : public GcChartWindow
         void hideEvent(QHideEvent *event) override;
 
         void resizeEvent(QResizeEvent *) override;
+        bool eventFilter(QObject *obj, QEvent *event) override;
 
         // media data
 
@@ -320,6 +323,13 @@ class VideoWindow : public GcChartWindow
         mutable QRecursiveMutex stateLock;
 
         bool init; // we initialised ok ?
+
+        // running total of altitude gained since the workout started (meters),
+        // shown by meters with source="Climbing"
+        double climbedMeters;
+        double lastClimbAltitude;
+        bool lastClimbAltitudeValid;
+        void resetClimbing();
 };
 
 #endif // _GC_VideoWindow_h

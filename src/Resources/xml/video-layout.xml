@@ -1,4 +1,61 @@
 <layouts>
+<layout name="See-through Minimal">
+   <!-- Faint panel down the left edge; lower the A= values to make it more see-through (0 = invisible, 255 = solid) -->
+   <meter name="Panel" container="Video" source="None" type="Text" Background="true">
+       <RelativeSize Width="13.0" Height="38.0" />
+       <RelativePosition X="8.0" Y="22.0" />
+       <BackgroundColor R="0" G="0" B="0" A="45" />
+       <MainColor R="255" G="255" B="255" A="0" />
+       <Text></Text>
+   </meter>
+   <meter name="Slope" container="Panel" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="100.0" Height="15.0" /><RelativePosition X="50.0" Y="10.0" />
+       <MainColor R="255" G="255" B="255" A="130" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Speed" container="Panel" source="Speed" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="100.0" Height="15.0" /><RelativePosition X="50.0" Y="26.0" />
+       <MainColor R="255" G="255" B="255" A="130" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Distance" container="Panel" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="100.0" Height="15.0" /><RelativePosition X="50.0" Y="42.0" />
+       <MainColor R="255" G="255" B="255" A="130" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Watts" container="Panel" source="Watt" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="100.0" Height="15.0" /><RelativePosition X="50.0" Y="58.0" />
+       <MainColor R="255" G="255" B="255" A="130" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> W</AltText>
+   </meter>
+   <meter name="Altitude" container="Panel" source="Altitude" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="100.0" Height="15.0" /><RelativePosition X="50.0" Y="74.0" />
+       <MainColor R="255" G="255" B="255" A="130" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Elapsed" container="Panel" source="Time" type="Text" alignment="AlignLeft">
+       <RelativeSize Width="100.0" Height="15.0" /><RelativePosition X="50.0" Y="90.0" />
+       <MainColor R="255" G="255" B="255" A="130" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="HR" container="Video" source="HRM" type="Text">
+       <RelativeSize Width="8.0" Height="5.0" /><RelativePosition X="92.0" Y="5.0" />
+       <MainColor R="255" G="80" B="80" A="130" />
+       <AltText> bpm</AltText>
+   </meter>
+   <!-- Total climbed since start (needs the updated GoldenCheetah build; shows nothing on older versions) -->
+   <meter name="Climbed" container="Video" source="Climbing" type="Text">
+       <RelativeSize Width="16.0" Height="5.0" /><RelativePosition X="90.0" Y="11.0" />
+       <MainColor R="255" G="255" B="255" A="130" />
+   </meter>
+   <meter name="profile" container="Video" source="Elevation" type="Elevation">
+       <RelativeSize Width="35.0" Height="10.0" /><RelativePosition X="20.0" Y="94.0" />
+       <BackgroundColor R="200" G="200" B="200" A="40" />
+       <OutlineColor R="255" G="255" B="255" A="140" />
+       <MainColor R="255" G="0" B="0" A="160" />
+   </meter>
+</layout>
 <layout name="Graphical Meters">
    <meter name="Speedometer" container="Video" source="Speed" type="NeedleMeter">
        <RelativeSize Width="15.0" Height="15.0" />

@@ -1,9 +1,9 @@
-name: Windows build (GoldenCheetah 3.8 + chart resistance)
+name: Windows build (GoldenCheetah 3.8 + chart resistance + RLV full screen)
 
 on:
   workflow_dispatch:
   push:
-    branches: [ resistance-3.8 ]
+    branches: [ rlv-3.8 ]
 
 permissions:
   contents: write
@@ -78,20 +78,20 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          Compress-Archive -Path src\release\* -DestinationPath dist\GoldenCheetah-3.8-chart-resistance-win64.zip
+          Compress-Archive -Path src\release\* -DestinationPath dist\GoldenCheetah-3.8-rlv-fullscreen-win64.zip
           (Get-Item dist\*.zip).Length
 
       - uses: actions/upload-artifact@v4
         with:
-          name: GoldenCheetah-3.8-chart-resistance-win64
+          name: GoldenCheetah-3.8-rlv-fullscreen-win64
           path: dist/*.zip
           retention-days: 30
 
       - name: Publish as a downloadable release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: chart-resistance-3.8-run${{ github.run_number }}
-          name: GoldenCheetah 3.8 with chart resistance (build ${{ github.run_number }})
+          tag_name: rlv-fullscreen-3.8-run${{ github.run_number }}
+          name: GoldenCheetah 3.8 with RLV full screen and feet climbed (build ${{ github.run_number }})
           prerelease: true
-          body: Portable Windows 64-bit build of GoldenCheetah 3.8 plus the chart gradient/load write-back. Unzip and run GoldenCheetah.exe.
+          body: Portable Windows 64-bit build of GoldenCheetah 3.8 with the chart resistance change, double-click full screen video, a feet-climbed overlay and the See-through Minimal meter layout. Unzip and run GoldenCheetah.exe.
           files: dist/*.zip
