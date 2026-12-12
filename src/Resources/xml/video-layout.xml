@@ -64,7 +64,8 @@
        <Angle>220.0</Angle>
        <SubRange>6</SubRange>
        <MainColor R="0" G="255" B="0" A="180" />
-       <BackgroundColor R="100" G="100" B="100" A="100" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="255" G="255" B="255" A="0" />
    </meter>
    <meter name="Speedometer-text" container="Speedometer" source="Speed" type="Text">
        <RelativeSize Width="70.0" Height="40.0" />
@@ -166,7 +167,8 @@
        <Angle>220.0</Angle>
        <SubRange>6</SubRange>
        <MainColor R="0" G="255" B="0" A="180" />
-       <BackgroundColor R="100" G="100" B="100" A="100" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="255" G="255" B="255" A="0" />
    </meter>
    <meter name="Speedometer-text" container="Speedometer" source="Speed" type="Text">
        <RelativeSize Width="70.0" Height="40.0" />

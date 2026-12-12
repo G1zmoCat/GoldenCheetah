@@ -129,7 +129,9 @@ VideoWindow::VideoWindow(Context *context)  :
 
     // Double-click the video to show it full screen (like TTS4), Esc or double-click again to return
     wd->setToolTip(tr("Double-click for full screen video, Esc to return"));
-    wd->installEventFilter(this);
+    // QVideoWidget draws through a native child window, so mouse and key events
+    // never reach wd itself: watch them application wide instead.
+    qApp->installEventFilter(this);
     connect(wd, SIGNAL(fullScreenChanged(bool)), this, SLOT(videoFullScreenChanged()));
 #endif
 
@@ -334,8 +336,12 @@ void VideoWindow::toggleVideoFullScreen()
 {
 #if defined(GC_VIDEO_QT6)
     if (!wd) return;
-    wd->setFullScreen(!wd->isFullScreen());
-    if (wd->isFullScreen()) {
+    bool full = !wd->isFullScreen();
+    // In full screen fill the whole screen (crop the edges) like TTS4, no black bars;
+    // in the chart keep the whole picture visible.
+    wd->setAspectRatioMode(full ? Qt::KeepAspectRatioByExpanding : Qt::KeepAspectRatio);
+    wd->setFullScreen(full);
+    if (full) {
         wd->activateWindow();
         wd->setFocus();
     }
@@ -359,21 +365,43 @@ void VideoWindow::videoFullScreenChanged()
 bool VideoWindow::eventFilter(QObject *obj, QEvent *event)
 {
 #if defined(GC_VIDEO_QT6)
-    if (obj == wd) {
-        if (event->type() == QEvent::MouseButtonDblClick) {
-            toggleVideoFullScreen();
-            return true;
-        }
-        if (event->type() == QEvent::KeyPress && wd->isFullScreen()) {
-            QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
-            if (keyEvent->key() == Qt::Key_Escape || keyEvent->key() == Qt::Key_F11) {
-                // leave full screen; Esc must not reach the train sidebar, where it stops the workout
-                wd->setFullScreen(false);
+    static bool forwarding = false;
+    if (wd && !forwarding) {
+        const QEvent::Type t = event->type();
+
+        // Double-click anywhere on the video toggles full screen
+        if (t == QEvent::MouseButtonDblClick && wd->isVisible()) {
+            QMouseEvent *me = static_cast<QMouseEvent*>(event);
+            QRect videoRect(wd->mapToGlobal(QPoint(0,0)), wd->size());
+            if (videoRect.contains(me->globalPosition().toPoint())) {
+                toggleVideoFullScreen();
                 return true;
             }
-            // pass other keys (e.g. Space to pause) on to the main window as usual
-            if (context->mainWindow) QCoreApplication::sendEvent(context->mainWindow, event);
-            return true;
+        }
+
+        // F11 while a video is showing makes the video full screen (instead of the whole GoldenCheetah window)
+        bool videoShowing = wd->isFullScreen() || (isVisible() && wd->isVisible() && state != PlaybackState::None);
+        if ((t == QEvent::ShortcutOverride || t == QEvent::KeyPress) && videoShowing) {
+            QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
+            int key = keyEvent->key();
+            bool exitKey = wd->isFullScreen() && key == Qt::Key_Escape;
+            if (key == Qt::Key_F11 || exitKey) {
+                if (t == QEvent::ShortcutOverride) {
+                    // stop the menu's F11 shortcut, we handle the key press below
+                    event->accept();
+                    return true;
+                }
+                // Esc must not reach the train sidebar, where it stops the workout
+                toggleVideoFullScreen();
+                return true;
+            }
+            // while full screen, pass other keys (e.g. Space to pause) on to the main window as usual
+            if (t == QEvent::KeyPress && wd->isFullScreen() && context->mainWindow && obj != context->mainWindow) {
+                forwarding = true;
+                QCoreApplication::sendEvent(context->mainWindow, event);
+                forwarding = false;
+                return true;
+            }
         }
     }
 #endif
