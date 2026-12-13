@@ -834,13 +834,13 @@ void VideoWindow::telemetryUpdate(const RealtimeData &rtd)
             if (cotacolErgFile != context->currentErgFile()) computeCotacol();
             p_meterWidget->Value = cotacolEarned(rtd.getRouteDistance());
             p_meterWidget->Text = QString::number((int)round(p_meterWidget->Value)).rightJustified(p_meterWidget->textWidth);
-            p_meterWidget->AltText = QString(" / %1 Cotacol").arg((int)round(cotacolTotal)) + p_meterWidget->AltTextSuffix;
+            p_meterWidget->AltText = (QString("/%1 ").arg((int)round(cotacolTotal)) + QChar(0x2605)) + p_meterWidget->AltTextSuffix;
         }
         else if (p_meterWidget->Source() == QString("Climbing"))
         {
             p_meterWidget->Value = climbedMeters * (metric ? 1.0 : FEET_PER_METER);
             p_meterWidget->Text = QString::number((int)p_meterWidget->Value).rightJustified(p_meterWidget->textWidth);
-            p_meterWidget->AltText = (metric ? tr(" m climbed") : tr(" ft climbed")) + p_meterWidget->AltTextSuffix;
+            p_meterWidget->AltText = ((metric ? QString(" m ") : QString(" ft ")) + QChar(0x2191)) + p_meterWidget->AltTextSuffix;
         }
         else if (p_meterWidget->Source() == QString("HRM"))
         {

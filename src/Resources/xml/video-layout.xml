@@ -33,19 +33,21 @@
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
-       <AltText> bpm</AltText>
+       <AltText> &#x2665;</AltText>
    </meter>
    <meter name="Stats_bottom_left_Load" container="Stats_bottom_left" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x25E2;</AltText>
    </meter>
    <meter name="Stats_bottom_left_Time" container="Stats_bottom_left" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x23F1;</AltText>
    </meter>
    <meter name="Stats_bottom_left_Distance" container="Stats_bottom_left" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
@@ -101,19 +103,21 @@
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
-       <AltText> bpm</AltText>
+       <AltText> &#x2665;</AltText>
    </meter>
    <meter name="Stats_bottom_right_Load" container="Stats_bottom_right" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x25E2;</AltText>
    </meter>
    <meter name="Stats_bottom_right_Time" container="Stats_bottom_right" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x23F1;</AltText>
    </meter>
    <meter name="Stats_bottom_right_Distance" container="Stats_bottom_right" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
@@ -169,19 +173,21 @@
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
-       <AltText> bpm</AltText>
+       <AltText> &#x2665;</AltText>
    </meter>
    <meter name="Stats_top_left_Load" container="Stats_top_left" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x25E2;</AltText>
    </meter>
    <meter name="Stats_top_left_Time" container="Stats_top_left" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x23F1;</AltText>
    </meter>
    <meter name="Stats_top_left_Distance" container="Stats_top_left" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
@@ -237,19 +243,21 @@
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
-       <AltText> bpm</AltText>
+       <AltText> &#x2665;</AltText>
    </meter>
    <meter name="Stats_top_right_Load" container="Stats_top_right" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x25E2;</AltText>
    </meter>
    <meter name="Stats_top_right_Time" container="Stats_top_right" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> &#x23F1;</AltText>
    </meter>
    <meter name="Stats_top_right_Distance" container="Stats_top_right" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
        <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
