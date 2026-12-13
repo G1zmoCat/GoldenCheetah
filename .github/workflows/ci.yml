@@ -2,7 +2,9 @@
 name: build
 
 on:
+  # This branch only needs the Windows build (windows-build.yml); skip the macOS build here
   push:
+    branches-ignore: [ rlv-3.8, resistance-3.8 ]
   pull_request:
 
 env:
