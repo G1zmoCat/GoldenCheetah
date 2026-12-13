@@ -93,5 +93,5 @@ jobs:
           tag_name: rlv-fullscreen-3.8-run${{ github.run_number }}
           name: GoldenCheetah 3.8 with RLV full screen and feet climbed (build ${{ github.run_number }})
           prerelease: true
-          body: Portable Windows 64-bit build of GoldenCheetah 3.8 with chart resistance, full screen RLV video, stats box layouts with symbols and an outline-only route profile (press P to show or hide). Unzip and run GoldenCheetah.exe.
+          body: Portable Windows 64-bit build of GoldenCheetah 3.8 with chart resistance, full screen RLV video, stats box layouts with symbols and an outline-only route profile (press 3, Page Down or P to show or hide). Unzip and run GoldenCheetah.exe.
           files: dist/*.zip

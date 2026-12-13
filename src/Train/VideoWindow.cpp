@@ -399,8 +399,8 @@ bool VideoWindow::eventFilter(QObject *obj, QEvent *event)
                 toggleVideoFullScreen();
                 return true;
             }
-            // P shows or hides the route profile
-            if (t == QEvent::KeyPress && key == Qt::Key_P && keyEvent->modifiers() == Qt::NoModifier
+            // P, 3 or Page Down (as in TTS4) shows or hides the route profile
+            if (t == QEvent::KeyPress && (key == Qt::Key_P || key == Qt::Key_3 || key == Qt::Key_PageDown) && (keyEvent->modifiers() & ~Qt::KeypadModifier) == Qt::NoModifier
                 && !qobject_cast<QLineEdit*>(QApplication::focusWidget())
                 && !qobject_cast<QTextEdit*>(QApplication::focusWidget())
                 && !qobject_cast<QPlainTextEdit*>(QApplication::focusWidget())) {
