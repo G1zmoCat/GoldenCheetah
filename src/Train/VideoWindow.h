@@ -330,6 +330,14 @@ class VideoWindow : public GcChartWindow
         double lastClimbAltitude;
         bool lastClimbAltitudeValid;
         void resetClimbing();
+
+        // Cotacol points for the loaded route (approximation, uphill 100 m segments)
+        struct CotacolSegment { double startKm, endKm, points; };
+        QList<CotacolSegment> cotacolSegments;
+        double cotacolTotal;
+        const void *cotacolErgFile;
+        void computeCotacol();
+        double cotacolEarned(double routeKm) const;
 };
 
 #endif // _GC_VideoWindow_h

@@ -1,4 +1,276 @@
 <layouts>
+<layout name="Stats box - bottom left">
+   <!-- Compact muted-blue stats box. Make it more/less see-through with the A= values (0 invisible, 255 solid). -->
+   <meter name="Stats_bottom_left" container="Video" source="None" type="Text" Background="true">
+       <RelativeSize Width="17.0" Height="30.0" /><RelativePosition X="10" Y="83" />
+       <BackgroundColor R="20" G="40" B="70" A="70" />
+       <MainColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <Text></Text>
+   </meter>
+   <meter name="Stats_bottom_left_Speed" container="Stats_bottom_left" source="Speed" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="5.6" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_left_Cadence" container="Stats_bottom_left" source="Cadence" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="16.7" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> rpm</AltText>
+   </meter>
+   <meter name="Stats_bottom_left_Watt" container="Stats_bottom_left" source="Watt" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="27.8" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> W</AltText>
+   </meter>
+   <meter name="Stats_bottom_left_HRM" container="Stats_bottom_left" source="HRM" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="38.9" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> bpm</AltText>
+   </meter>
+   <meter name="Stats_bottom_left_Load" container="Stats_bottom_left" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_left_Time" container="Stats_bottom_left" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_left_Distance" container="Stats_bottom_left" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_left_Climbing" container="Stats_bottom_left" source="Climbing" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="83.3" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_left_Cotacol" container="Stats_bottom_left" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="94.4" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+</layout>
+
+<layout name="Stats box - bottom right">
+   <!-- Compact muted-blue stats box. Make it more/less see-through with the A= values (0 invisible, 255 solid). -->
+   <meter name="Stats_bottom_right" container="Video" source="None" type="Text" Background="true">
+       <RelativeSize Width="17.0" Height="30.0" /><RelativePosition X="90" Y="83" />
+       <BackgroundColor R="20" G="40" B="70" A="70" />
+       <MainColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <Text></Text>
+   </meter>
+   <meter name="Stats_bottom_right_Speed" container="Stats_bottom_right" source="Speed" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="5.6" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_right_Cadence" container="Stats_bottom_right" source="Cadence" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="16.7" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> rpm</AltText>
+   </meter>
+   <meter name="Stats_bottom_right_Watt" container="Stats_bottom_right" source="Watt" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="27.8" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> W</AltText>
+   </meter>
+   <meter name="Stats_bottom_right_HRM" container="Stats_bottom_right" source="HRM" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="38.9" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> bpm</AltText>
+   </meter>
+   <meter name="Stats_bottom_right_Load" container="Stats_bottom_right" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_right_Time" container="Stats_bottom_right" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_right_Distance" container="Stats_bottom_right" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_right_Climbing" container="Stats_bottom_right" source="Climbing" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="83.3" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_right_Cotacol" container="Stats_bottom_right" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="94.4" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+</layout>
+
+<layout name="Stats box - top left">
+   <!-- Compact muted-blue stats box. Make it more/less see-through with the A= values (0 invisible, 255 solid). -->
+   <meter name="Stats_top_left" container="Video" source="None" type="Text" Background="true">
+       <RelativeSize Width="17.0" Height="30.0" /><RelativePosition X="10" Y="17" />
+       <BackgroundColor R="20" G="40" B="70" A="70" />
+       <MainColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <Text></Text>
+   </meter>
+   <meter name="Stats_top_left_Speed" container="Stats_top_left" source="Speed" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="5.6" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_left_Cadence" container="Stats_top_left" source="Cadence" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="16.7" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> rpm</AltText>
+   </meter>
+   <meter name="Stats_top_left_Watt" container="Stats_top_left" source="Watt" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="27.8" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> W</AltText>
+   </meter>
+   <meter name="Stats_top_left_HRM" container="Stats_top_left" source="HRM" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="38.9" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> bpm</AltText>
+   </meter>
+   <meter name="Stats_top_left_Load" container="Stats_top_left" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_left_Time" container="Stats_top_left" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_left_Distance" container="Stats_top_left" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_left_Climbing" container="Stats_top_left" source="Climbing" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="83.3" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_left_Cotacol" container="Stats_top_left" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="94.4" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+</layout>
+
+<layout name="Stats box - top right">
+   <!-- Compact muted-blue stats box. Make it more/less see-through with the A= values (0 invisible, 255 solid). -->
+   <meter name="Stats_top_right" container="Video" source="None" type="Text" Background="true">
+       <RelativeSize Width="17.0" Height="30.0" /><RelativePosition X="90" Y="17" />
+       <BackgroundColor R="20" G="40" B="70" A="70" />
+       <MainColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <Text></Text>
+   </meter>
+   <meter name="Stats_top_right_Speed" container="Stats_top_right" source="Speed" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="5.6" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_right_Cadence" container="Stats_top_right" source="Cadence" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="16.7" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> rpm</AltText>
+   </meter>
+   <meter name="Stats_top_right_Watt" container="Stats_top_right" source="Watt" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="27.8" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> W</AltText>
+   </meter>
+   <meter name="Stats_top_right_HRM" container="Stats_top_right" source="HRM" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="38.9" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+       <AltText> bpm</AltText>
+   </meter>
+   <meter name="Stats_top_right_Load" container="Stats_top_right" source="Load" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="50.0" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_right_Time" container="Stats_top_right" source="Time" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="61.1" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_right_Distance" container="Stats_top_right" source="Distance" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="72.2" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_right_Climbing" container="Stats_top_right" source="Climbing" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="83.3" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_top_right_Cotacol" container="Stats_top_right" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="4">
+       <RelativeSize Width="90.0" Height="9.4" /><RelativePosition X="50.0" Y="94.4" />
+       <MainColor R="170" G="200" B="235" A="190" />
+       <OutlineColor R="0" G="0" B="0" A="0" />
+       <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+</layout>
+
 <layout name="See-through Minimal">
    <!-- Faint panel down the left edge; lower the A= values to make it more see-through (0 = invisible, 255 = solid) -->
    <meter name="Panel" container="Video" source="None" type="Text" Background="true">

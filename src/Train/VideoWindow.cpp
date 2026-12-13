@@ -43,7 +43,8 @@ public:
 
 VideoWindow::VideoWindow(Context *context)  :
     GcChartWindow(context), context(context), m_MediaChanged(false), container(nullptr), layoutSelector(NULL),
-    climbedMeters(0.0), lastClimbAltitude(0.0), lastClimbAltitudeValid(false)
+    climbedMeters(0.0), lastClimbAltitude(0.0), lastClimbAltitudeValid(false),
+    cotacolTotal(0.0), cotacolErgFile(nullptr)
 {
     HelpWhatsThis *helpContents = new HelpWhatsThis(this);
     this->setWhatsThis(helpContents->getWhatsThisText(HelpWhatsThis::ChartTrain_VideoPlayer));
@@ -415,6 +416,64 @@ void VideoWindow::resetClimbing()
     lastClimbAltitudeValid = false;
 }
 
+// Cotacol-style climb points for the loaded route. Tacx's exact TTS4 algorithm is not
+// public; this uses the widely quoted approximation
+//   sum_i [ l_i * p_i^2 / 10 + 4 * (p_i / P) * (l_i / L) * p_i ]
+// with l_i the segment length (km) and p_i its gradient (%), over the uphill
+// 100 m segments of the route, L their total length and P their average gradient.
+void VideoWindow::computeCotacol()
+{
+    ErgFile *ergFile = context->currentErgFile();
+    cotacolErgFile = ergFile;
+    cotacolSegments.clear();
+    cotacolTotal = 0.0;
+    if (!ergFile || ergFile->Points.size() < 2) return;
+    if (ergFile->mode() == ErgFileFormat::erg || ergFile->mode() == ErgFileFormat::mrc) return;
+
+    const QList<ErgFilePoint> &pts = ergFile->Points;
+    auto altitudeAt = [&pts](double x) {
+        if (x <= pts.first().x) return pts.first().y;
+        if (x >= pts.last().x) return pts.last().y;
+        int lo = 0, hi = pts.size() - 1;
+        while (hi - lo > 1) { int mid = (lo + hi) / 2; if (pts[mid].x <= x) lo = mid; else hi = mid; }
+        double dx = pts[hi].x - pts[lo].x;
+        if (dx <= 0) return pts[lo].y;
+        return pts[lo].y + (pts[hi].y - pts[lo].y) * (x - pts[lo].x) / dx;
+    };
+
+    const double step = 100.0; // meters
+    double start = pts.first().x, end = pts.last().x;
+    struct Seg { double startKm, lenKm, grade; };
+    QList<Seg> up;
+    for (double x = start; x < end; x += step) {
+        double x2 = qMin(x + step, end);
+        double len = x2 - x;
+        if (len < 1.0) break;
+        double grade = 100.0 * (altitudeAt(x2) - altitudeAt(x)) / len;
+        if (grade > 0.0) up.append({ x / 1000.0, len / 1000.0, grade });
+    }
+    double L = 0.0, rise = 0.0;
+    for (const Seg &sg : up) { L += sg.lenKm; rise += sg.lenKm * sg.grade; }
+    if (L <= 0.0) return;
+    double P = rise / L; // average gradient of the uphill parts, in %
+    for (const Seg &sg : up) {
+        double pts_i = sg.lenKm * sg.grade * sg.grade / 10.0 + 4.0 * (sg.grade / P) * (sg.lenKm / L) * sg.grade;
+        cotacolSegments.append({ sg.startKm, sg.startKm + sg.lenKm, pts_i });
+        cotacolTotal += pts_i;
+    }
+}
+
+double VideoWindow::cotacolEarned(double routeKm) const
+{
+    double earned = 0.0;
+    for (const CotacolSegment &sg : cotacolSegments) {
+        if (routeKm >= sg.endKm) earned += sg.points;
+        else if (routeKm > sg.startKm) earned += sg.points * (routeKm - sg.startKm) / (sg.endKm - sg.startKm);
+        else break;
+    }
+    return earned;
+}
+
 void VideoWindow::showEvent(QShowEvent *event)
 {
     GcChartWindow::showEvent(event);
@@ -769,6 +828,13 @@ void VideoWindow::telemetryUpdate(const RealtimeData &rtd)
             p_meterWidget->Value =  rtd.getAltitude() * (metric ? 1.0 : FEET_PER_METER);
             p_meterWidget->Text = QString::number((int)p_meterWidget->Value).rightJustified(p_meterWidget->textWidth);
             p_meterWidget->AltText = (metric ? tr(" m") : tr(" feet")) + p_meterWidget->AltTextSuffix;
+        }
+        else if (p_meterWidget->Source() == QString("Cotacol"))
+        {
+            if (cotacolErgFile != context->currentErgFile()) computeCotacol();
+            p_meterWidget->Value = cotacolEarned(rtd.getRouteDistance());
+            p_meterWidget->Text = QString::number((int)round(p_meterWidget->Value)).rightJustified(p_meterWidget->textWidth);
+            p_meterWidget->AltText = QString(" / %1 Cotacol").arg((int)round(cotacolTotal)) + p_meterWidget->AltTextSuffix;
         }
         else if (p_meterWidget->Source() == QString("Climbing"))
         {
