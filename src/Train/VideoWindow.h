@@ -335,6 +335,7 @@ class VideoWindow : public GcChartWindow
         struct CotacolSegment { double startKm, endKm, points; };
         QList<CotacolSegment> cotacolSegments;
         double cotacolTotal;
+        bool profileHidden = false;
         const void *cotacolErgFile;
         void computeCotacol();
         double cotacolEarned(double routeKm) const;

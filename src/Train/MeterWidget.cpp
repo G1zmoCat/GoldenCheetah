@@ -441,7 +441,7 @@ void ElevationMeterWidget::paintEvent(QPaintEvent* paintevent)
     m_MainBrush = QBrush(m_MainColor);
     m_BackgroundBrush = QBrush(m_BackgroundColor);
     m_OutlinePen = QPen(m_OutlineColor);
-    m_OutlinePen.setWidth(1);
+    m_OutlinePen.setWidth(2);
     m_OutlinePen.setStyle(Qt::SolidLine);
 
     //painter

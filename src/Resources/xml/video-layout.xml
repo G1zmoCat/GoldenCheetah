@@ -67,6 +67,12 @@
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
    </meter>
+   <meter name="Stats_bottom_left_profile" container="Video" source="Elevation" type="Elevation">
+       <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
+       <MainColor R="255" G="200" B="80" A="220" />
+   </meter>
 </layout>
 
 <layout name="Stats box - bottom right">
@@ -136,6 +142,12 @@
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
+   </meter>
+   <meter name="Stats_bottom_right_profile" container="Video" source="Elevation" type="Elevation">
+       <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
+       <MainColor R="255" G="200" B="80" A="220" />
    </meter>
 </layout>
 
@@ -207,6 +219,12 @@
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
    </meter>
+   <meter name="Stats_top_left_profile" container="Video" source="Elevation" type="Elevation">
+       <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
+       <MainColor R="255" G="200" B="80" A="220" />
+   </meter>
 </layout>
 
 <layout name="Stats box - top right">
@@ -277,6 +295,12 @@
        <OutlineColor R="0" G="0" B="0" A="0" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
    </meter>
+   <meter name="Stats_top_right_profile" container="Video" source="Elevation" type="Elevation">
+       <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
+       <MainColor R="255" G="200" B="80" A="220" />
+   </meter>
 </layout>
 
 <layout name="See-through Minimal">
@@ -331,8 +355,8 @@
    </meter>
    <meter name="profile" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="35.0" Height="10.0" /><RelativePosition X="20.0" Y="94.0" />
-       <BackgroundColor R="200" G="200" B="200" A="40" />
-       <OutlineColor R="255" G="255" B="255" A="140" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
        <MainColor R="255" G="0" B="0" A="160" />
    </meter>
 </layout>
@@ -425,8 +449,8 @@
    <meter name="elevation" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="40.0" Height="15.0" />
        <RelativePosition X="20.0" Y="92.0" />
-       <BackgroundColor R="200" G="200" B="200" A="125" />
-       <OutlineColor R="255" G="255" B="255" A="250" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
        <MainColor R="255" G="0" B="0" A="250" />
    </meter>
    <meter name="elevationzoomed" container="Video" source="ElevationZoomed" type="ElevationZoomed">
@@ -528,8 +552,8 @@
    <meter name="elevation" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="40.0" Height="15.0" />
        <RelativePosition X="20.0" Y="92.0" />
-       <BackgroundColor R="200" G="200" B="200" A="125" />
-       <OutlineColor R="255" G="255" B="255" A="250" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
        <MainColor R="255" G="0" B="0" A="250" />
    </meter>
    <meter name="livemap" container="Video" source="LiveMap" type="LiveMap">
@@ -620,8 +644,8 @@
    <meter name="elevation" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="40.0" Height="15.0" />
        <RelativePosition X="20.0" Y="104.0" />
-       <BackgroundColor R="200" G="200" B="200" A="125" />
-       <OutlineColor R="255" G="255" B="255" A="250" />
+       <BackgroundColor R="0" G="0" B="0" A="0" />
+       <OutlineColor R="170" G="200" B="235" A="200" />
        <MainColor R="255" G="0" B="0" A="250" />
    </meter>
 </layout>

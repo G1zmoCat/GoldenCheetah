@@ -28,6 +28,9 @@
 #include "VideoLayoutParser.h"
 #include "HelpWhatsThis.h"
 #include "MainWindow.h"
+#include <QPlainTextEdit>
+#include <QTextEdit>
+#include <QLineEdit>
 
 #if defined(GC_VIDEO_QT6)
 #include <QMediaMetaData>
@@ -315,7 +318,7 @@ void VideoWindow::showMeters()
         p_meterWidget->AdjustSizePos();
         p_meterWidget->update();
         p_meterWidget->raise();
-        if (isVisible())
+        if (isVisible() && !(profileHidden && (dynamic_cast<ElevationMeterWidget*>(p_meterWidget) || dynamic_cast<ElevationZoomedMeterWidget*>(p_meterWidget))))
             p_meterWidget->show();
         p_meterWidget->startPlayback(context);
     }
@@ -394,6 +397,19 @@ bool VideoWindow::eventFilter(QObject *obj, QEvent *event)
                 }
                 // Esc must not reach the train sidebar, where it stops the workout
                 toggleVideoFullScreen();
+                return true;
+            }
+            // P shows or hides the route profile
+            if (t == QEvent::KeyPress && key == Qt::Key_P && keyEvent->modifiers() == Qt::NoModifier
+                && !qobject_cast<QLineEdit*>(QApplication::focusWidget())
+                && !qobject_cast<QTextEdit*>(QApplication::focusWidget())
+                && !qobject_cast<QPlainTextEdit*>(QApplication::focusWidget())) {
+                profileHidden = !profileHidden;
+                foreach(MeterWidget* p_meterWidget , m_metersWidget) {
+                    if (dynamic_cast<ElevationMeterWidget*>(p_meterWidget) || dynamic_cast<ElevationZoomedMeterWidget*>(p_meterWidget)) {
+                        if (profileHidden) p_meterWidget->hide(); else p_meterWidget->show();
+                    }
+                }
                 return true;
             }
             // while full screen, pass other keys (e.g. Space to pause) on to the main window as usual
@@ -479,7 +495,7 @@ void VideoWindow::showEvent(QShowEvent *event)
     GcChartWindow::showEvent(event);
     if (init  && (state == PlaybackState::Playing || state == PlaybackState::Paused)) {
         foreach(MeterWidget* p_meterWidget , m_metersWidget)
-            p_meterWidget->show();
+            if (!(profileHidden && (dynamic_cast<ElevationMeterWidget*>(p_meterWidget) || dynamic_cast<ElevationZoomedMeterWidget*>(p_meterWidget)))) p_meterWidget->show();
     }
 }
 
