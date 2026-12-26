@@ -31,6 +31,7 @@
 #include <QPlainTextEdit>
 #include <QTextEdit>
 #include <QLineEdit>
+#include <QScreen>
 
 #if defined(GC_VIDEO_QT6)
 #include <QMediaMetaData>
@@ -57,6 +58,7 @@ VideoWindow::VideoWindow(Context *context)  :
 
     QHBoxLayout *layout = new QHBoxLayout();
     setChartLayout(layout);
+    videoBox = layout;
 
     videoSyncDistanceAdjustFactor = 1.;
     videoSyncTimeAdjustFactor = 1.;
@@ -136,7 +138,6 @@ VideoWindow::VideoWindow(Context *context)  :
     // QVideoWidget draws through a native child window, so mouse and key events
     // never reach wd itself: watch them application wide instead.
     qApp->installEventFilter(this);
-    connect(wd, SIGNAL(fullScreenChanged(bool)), this, SLOT(videoFullScreenChanged()));
 #endif
 
 #if defined(GC_VIDEO_QT6) || defined (GC_VIDEO_VLC) && (defined(WIN32) || defined(Q_OS_LINUX))
@@ -203,6 +204,10 @@ VideoWindow::VideoWindow(Context *context)  :
 VideoWindow::~VideoWindow()
 {
     if (!init) return; // we didn't initialise properly so all bets are off
+
+#if defined(GC_VIDEO_QT6)
+    if (fsWindow) { wd->setParent(this); delete fsWindow; fsWindow = nullptr; }
+#endif
 
     stopPlayback();
 
@@ -340,28 +345,56 @@ void VideoWindow::toggleVideoFullScreen()
 {
 #if defined(GC_VIDEO_QT6)
     if (!wd) return;
-    bool full = !wd->isFullScreen();
-    // In full screen fill the whole screen (crop the edges) like TTS4, no black bars;
-    // in the chart keep the whole picture visible.
-    wd->setAspectRatioMode(full ? Qt::KeepAspectRatioByExpanding : Qt::KeepAspectRatio);
-    wd->setFullScreen(full);
-    if (full) {
-        wd->activateWindow();
-        wd->setFocus();
+
+    if (!fsWindow) {
+        // Move the video into its own borderless window covering the whole screen
+        // GoldenCheetah is on (no title, sidebars or control bar), like TTS4.
+        QScreen *screen = window()->screen();
+        fsWindow = new QWidget(nullptr, Qt::Window | Qt::FramelessWindowHint);
+        fsWindow->setAttribute(Qt::WA_DeleteOnClose, false);
+        fsWindow->setWindowTitle(tr("GoldenCheetah video"));
+        fsWindow->setStyleSheet("background-color: black;");
+        fsWindow->setCursor(Qt::BlankCursor);
+        QVBoxLayout *l = new QVBoxLayout(fsWindow);
+        l->setContentsMargins(0,0,0,0);
+        l->setSpacing(0);
+        videoBox->removeWidget(wd);
+        wd->setParent(fsWindow);
+        l->addWidget(wd);
+        // fill the whole screen (cropping the edges if needed), no black bars
+        wd->setAspectRatioMode(Qt::KeepAspectRatioByExpanding);
+        if (screen) fsWindow->setGeometry(screen->geometry());
+        wd->show();
+        fsWindow->showFullScreen();
+        fsWindow->raise();
+        fsWindow->activateWindow();
+        fsWindow->setFocus();
+    } else {
+        // Put the video back into the chart
+        QWidget *old = fsWindow;
+        fsWindow = nullptr;
+        old->layout()->removeWidget(wd);
+        wd->setParent(this);
+        videoBox->addWidget(wd);
+        wd->setAspectRatioMode(Qt::KeepAspectRatio);
+        wd->show();
+        old->hide();
+        old->deleteLater();
+        window()->activateWindow();
     }
+    videoFullScreenChanged();
 #endif
 }
 
 void VideoWindow::videoFullScreenChanged()
 {
-    // The video widget moved between the chart and its own full screen window.
-    // Re-place the meters once the window manager has finished resizing it,
-    // and raise them so they stay on top of the video.
-    QTimer::singleShot(250, this, [this]() {
-        foreach(MeterWidget* p_meterWidget , m_metersWidget) {
-            p_meterWidget->AdjustSizePos();
-            p_meterWidget->raise();
-        }
+    // The video moved to or from the full screen window: once it has its new size,
+    // rebuild the overlay meters on top of it so they sit over the picture.
+    QTimer::singleShot(300, this, [this]() {
+        Lock lock(stateLock);
+        readVideoLayout(videoLayout());
+        if (state == PlaybackState::Playing || state == PlaybackState::Paused) showMeters();
+        foreach(MeterWidget* p_meterWidget , m_metersWidget) p_meterWidget->raise();
         prevPosition = mapToGlobal(pos());
     });
 }
@@ -374,7 +407,7 @@ bool VideoWindow::eventFilter(QObject *obj, QEvent *event)
         const QEvent::Type t = event->type();
 
         // Double-click anywhere on the video toggles full screen
-        if (t == QEvent::MouseButtonDblClick && wd->isVisible()) {
+        if (t == QEvent::MouseButtonDblClick && wd->isVisible() && (fsWindow || isVisible())) {
             QMouseEvent *me = static_cast<QMouseEvent*>(event);
             QRect videoRect(wd->mapToGlobal(QPoint(0,0)), wd->size());
             if (videoRect.contains(me->globalPosition().toPoint())) {
@@ -384,11 +417,11 @@ bool VideoWindow::eventFilter(QObject *obj, QEvent *event)
         }
 
         // F11 while a video is showing makes the video full screen (instead of the whole GoldenCheetah window)
-        bool videoShowing = wd->isFullScreen() || (isVisible() && wd->isVisible() && state != PlaybackState::None);
+        bool videoShowing = fsWindow || (isVisible() && wd->isVisible() && state != PlaybackState::None);
         if ((t == QEvent::ShortcutOverride || t == QEvent::KeyPress) && videoShowing) {
             QKeyEvent *keyEvent = static_cast<QKeyEvent*>(event);
             int key = keyEvent->key();
-            bool exitKey = wd->isFullScreen() && key == Qt::Key_Escape;
+            bool exitKey = fsWindow && key == Qt::Key_Escape;
             if (key == Qt::Key_F11 || exitKey) {
                 if (t == QEvent::ShortcutOverride) {
                     // stop the menu's F11 shortcut, we handle the key press below
@@ -413,7 +446,7 @@ bool VideoWindow::eventFilter(QObject *obj, QEvent *event)
                 return true;
             }
             // while full screen, pass other keys (e.g. Space to pause) on to the main window as usual
-            if (t == QEvent::KeyPress && wd->isFullScreen() && context->mainWindow && obj != context->mainWindow) {
+            if (t == QEvent::KeyPress && fsWindow && context->mainWindow && obj != context->mainWindow) {
                 forwarding = true;
                 QCoreApplication::sendEvent(context->mainWindow, event);
                 forwarding = false;
@@ -640,6 +673,11 @@ void VideoWindow::startPlayback()
 
 void VideoWindow::stopPlayback()
 {
+#if defined(GC_VIDEO_QT6)
+    // leave full screen when the ride ends
+    if (fsWindow) QTimer::singleShot(0, this, [this]() { if (fsWindow) toggleVideoFullScreen(); });
+#endif
+
     Lock lock(stateLock);
 
     // Widget communication... its very important that all widgets

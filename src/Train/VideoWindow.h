@@ -336,6 +336,8 @@ class VideoWindow : public GcChartWindow
         QList<CotacolSegment> cotacolSegments;
         double cotacolTotal;
         bool profileHidden = false;
+        QWidget *fsWindow = nullptr;   // full screen video window, when active
+        QBoxLayout *videoBox = nullptr; // chart layout holding the video
         const void *cotacolErgFile;
         void computeCotacol();
         double cotacolEarned(double routeKm) const;
