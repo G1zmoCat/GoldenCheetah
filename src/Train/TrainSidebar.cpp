@@ -686,7 +686,14 @@ TrainSidebar::configChanged(qint32 why)
     // lap sounds are off by default
     lapAudioEnabled = appsettings->value(this, TRAIN_LAPALERT, false).toBool();
 
-    useSimulatedSpeed = appsettings->value(this, TRAIN_USESIMULATEDSPEED, false).toBool();
+    // Simulated speed (coasting on descents, speeding up downhill, like TTS4) is on by
+    // default, matching the Preferences page. Turn it on once for settings saved by older
+    // builds; after that the user's own choice in Preferences is kept.
+    if (!appsettings->value(this, "<global-trainmode>train/usesimulatedspeed_defaulted", false).toBool()) {
+        appsettings->setValue("<global-trainmode>train/usesimulatedspeed_defaulted", true);
+        appsettings->setValue(TRAIN_USESIMULATEDSPEED, true);
+    }
+    useSimulatedSpeed = appsettings->value(this, TRAIN_USESIMULATEDSPEED, true).toBool();
 
     setProperty("color", GColor(CTRAINPLOTBACKGROUND));
 #if !defined GC_VIDEO_NONE

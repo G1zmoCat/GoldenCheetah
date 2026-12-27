@@ -59,7 +59,7 @@ struct BicycleConstants
         m_crr(0.004),
         m_Cm(1.0),
         m_Cd(1.0 - 0.0045),
-        m_A(0.5),
+        m_A(0.4),
         m_T(293.15),
         m_AltitudeCorrectionFactor(1.)
     {}
