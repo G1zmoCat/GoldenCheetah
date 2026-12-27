@@ -286,6 +286,19 @@ void VideoWindow::readVideoLayout(int pos, bool useDefault)
     QString filename = context->athlete->home->config().canonicalPath() + "/" + "video-layout.xml";
     QFile file(filename);
     if (useDefault) file.remove();
+
+    // An athlete's copy made by an older GoldenCheetah lacks the newer layouts
+    // (stats box, see-through, outline profile): keep it as a backup and use the new one.
+    if (file.exists() && file.open(QIODevice::ReadOnly)) {
+        bool old = !file.readAll().contains("Stats box - bottom left");
+        file.close();
+        if (old) {
+            QString backup = filename + ".bak";
+            QFile::remove(backup);
+            file.rename(backup);
+            file.setFileName(filename);
+        }
+    }
     if (!file.exists())
     {
         file.setFileName(":/xml/video-layout.xml");
@@ -669,6 +682,15 @@ void VideoWindow::startPlayback()
     state = PlaybackState::Playing;
 
     showMeters();
+
+#if defined(GC_VIDEO_QT6)
+    // Like TTS4, go straight to full screen when a ride with a video starts (Esc returns)
+    if (!fsWindow && isVisible() && !mp->source().isEmpty()) {
+        QTimer::singleShot(800, this, [this]() {
+            if (!fsWindow && state == PlaybackState::Playing && isVisible()) toggleVideoFullScreen();
+        });
+    }
+#endif
 }
 
 void VideoWindow::stopPlayback()
