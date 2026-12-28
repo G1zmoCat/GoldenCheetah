@@ -463,13 +463,26 @@ void ElevationMeterWidget::paintEvent(QPaintEvent* paintevent)
     polygon << QPoint(cyclistX, (double)m_Height-bubbleSize);
     polygon << QPoint(fmax(0.0, cyclistX-bubbleSize), (double)m_Height);
 
+    // Draw everything twice, a dark wide line underneath and the colour on top,
+    // so the profile, position line and labels stay readable on light and dark roads.
+    QPen shadowPen(QColor(0, 0, 0, 140));
+    shadowPen.setWidth(m_OutlinePen.width() + 3);
+    shadowPen.setJoinStyle(Qt::RoundJoin);
+    painter.setBrush(Qt::NoBrush);
+    painter.setPen(shadowPen);
+    painter.drawPolygon(m_elevationPolygon);
+
     painter.setPen(m_OutlinePen);
     painter.setBrush(m_BackgroundBrush);
     painter.drawPolygon(m_elevationPolygon);
     painter.drawPolygon(polygon);
 
+    QPen cursorShadow(QColor(0, 0, 0, 160));
+    cursorShadow.setWidth(5);
+    painter.setPen(cursorShadow);
+    painter.drawLine(cyclistX, 0.0, cyclistX, (double)m_Height-bubbleSize);
     m_OutlinePen = QPen(m_MainColor);
-    m_OutlinePen.setWidth(1);
+    m_OutlinePen.setWidth(2);
     m_OutlinePen.setStyle(Qt::SolidLine);
     painter.setPen(m_OutlinePen);
     painter.drawLine(cyclistX, 0.0, cyclistX, (double)m_Height-bubbleSize);
@@ -478,35 +491,36 @@ void ElevationMeterWidget::paintEvent(QPaintEvent* paintevent)
     QString gradientString = ((-1.0 < this->gradientValue && this->gradientValue < 0.0) ? QString("-") : QString("")) + QString::number((int)this->gradientValue) +
         QString(".") + QString::number(abs((int)(this->gradientValue * 10.0) % 10)) + QString("%");
 
-    // Display gradient text to the right of the line until the middle, then display to the left of the line
-    double gradientDrawX = cyclistX;
-    double gradientDrawY = m_Height * 0.95;
-
-    if (cyclistX < m_Width * 0.5)
-        gradientDrawX += 5.;
-    else
-        gradientDrawX -= 45.;
-
-    painter.drawText(gradientDrawX, gradientDrawY, gradientString);
-
     double routeDistance = this->Value;
     if (!GlobalContext::context()->useMetricUnits) routeDistance *= MILES_PER_KM;
+    routeDistance = ((int)(routeDistance * 100.)) / 100.;
+    QString distanceString = QString::number(routeDistance, 'f', 2) +
+        ((GlobalContext::context()->useMetricUnits) ? tr(" km") : tr(" mi"));
 
-    routeDistance = ((int)(routeDistance * 1000.)) / 1000.;
+    // Bold labels sized to the profile height, with a dark outline
+    QFont labelFont = painter.font();
+    labelFont.setBold(true);
+    labelFont.setPixelSize(qMax(11, (int)(m_Height * 0.28)));
+    QFontMetrics fm(labelFont);
 
-    QString distanceString = QString::number(routeDistance, 'f', 3) +
-        ((GlobalContext::context()->useMetricUnits) ? tr("km") : tr("mi"));
-
-    double distanceDrawX = (double)cyclistX;
-    double distanceDrawY = ((double)m_Height * 0.75);
-
-    // Display distance text to the right of the line until the middle, then display to the left of the line
-    if (cyclistX < m_Width * 0.5)
-        distanceDrawX += 5;
-    else
-        distanceDrawX -= 45;
-
-    painter.drawText(distanceDrawX, distanceDrawY, distanceString);
+    auto drawLabel = [&](const QString &text, double baselineY) {
+        double w = fm.horizontalAdvance(text);
+        // to the right of the line until the middle, then to the left
+        double x = (cyclistX < m_Width * 0.5) ? cyclistX + 6. : cyclistX - 6. - w;
+        QPainterPath path;
+        path.addText(QPointF(x, baselineY), labelFont, text);
+        QPen outline(QColor(0, 0, 0, 200));
+        outline.setWidthF(3.0);
+        outline.setJoinStyle(Qt::RoundJoin);
+        painter.setPen(outline);
+        painter.setBrush(Qt::NoBrush);
+        painter.drawPath(path);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(QColor(255, 255, 255, 235));
+        painter.drawPath(path);
+    };
+    drawLabel(distanceString, m_Height * 0.45);
+    drawLabel(gradientString, m_Height * 0.85);
 }
 
 LiveMapWidget::LiveMapWidget(QString Name, QWidget* parent, QString Source, Context* context) : MeterWidget(Name, parent, Source), context(context)

@@ -1,5 +1,5 @@
 <layouts>
-<!-- gc-rlv-layouts v3 -->
+<!-- gc-rlv-layouts v4 -->
 <layout name="Stats box - bottom left">
    <!-- Compact muted-blue stats box. Make it more/less see-through with the A= values (0 invisible, 255 solid). -->
    <meter name="Stats_bottom_left" container="Video" source="None" type="Text">
@@ -71,8 +71,8 @@
    <meter name="Stats_bottom_left_profile" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
-       <MainColor R="255" G="200" B="80" A="220" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
+       <MainColor R="255" G="255" B="255" A="240" />
    </meter>
 </layout>
 
@@ -147,8 +147,8 @@
    <meter name="Stats_bottom_right_profile" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
-       <MainColor R="255" G="200" B="80" A="220" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
+       <MainColor R="255" G="255" B="255" A="240" />
    </meter>
 </layout>
 
@@ -223,8 +223,8 @@
    <meter name="Stats_top_left_profile" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
-       <MainColor R="255" G="200" B="80" A="220" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
+       <MainColor R="255" G="255" B="255" A="240" />
    </meter>
 </layout>
 
@@ -299,8 +299,8 @@
    <meter name="Stats_top_right_profile" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="40.0" Height="8.0" /><RelativePosition X="50.0" Y="95.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
-       <MainColor R="255" G="200" B="80" A="220" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
+       <MainColor R="255" G="255" B="255" A="240" />
    </meter>
 </layout>
 
@@ -357,7 +357,7 @@
    <meter name="profile" container="Video" source="Elevation" type="Elevation">
        <RelativeSize Width="35.0" Height="10.0" /><RelativePosition X="20.0" Y="94.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
        <MainColor R="255" G="0" B="0" A="160" />
    </meter>
 </layout>
@@ -451,7 +451,7 @@
        <RelativeSize Width="40.0" Height="15.0" />
        <RelativePosition X="20.0" Y="92.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
        <MainColor R="255" G="0" B="0" A="250" />
    </meter>
    <meter name="elevationzoomed" container="Video" source="ElevationZoomed" type="ElevationZoomed">
@@ -554,7 +554,7 @@
        <RelativeSize Width="40.0" Height="15.0" />
        <RelativePosition X="20.0" Y="92.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
        <MainColor R="255" G="0" B="0" A="250" />
    </meter>
    <meter name="livemap" container="Video" source="LiveMap" type="LiveMap">
@@ -646,7 +646,7 @@
        <RelativeSize Width="40.0" Height="15.0" />
        <RelativePosition X="20.0" Y="104.0" />
        <BackgroundColor R="0" G="0" B="0" A="0" />
-       <OutlineColor R="170" G="200" B="235" A="200" />
+       <OutlineColor R="190" G="220" B="255" A="240" />
        <MainColor R="255" G="0" B="0" A="250" />
    </meter>
 </layout>

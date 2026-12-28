@@ -290,7 +290,7 @@ void VideoWindow::readVideoLayout(int pos, bool useDefault)
     // An athlete's copy made by an older GoldenCheetah lacks the newer layouts
     // (stats box, see-through, outline profile): keep it as a backup and use the new one.
     if (file.exists() && file.open(QIODevice::ReadOnly)) {
-        bool old = !file.readAll().contains("gc-rlv-layouts v3");
+        bool old = !file.readAll().contains("gc-rlv-layouts v4");
         file.close();
         if (old) {
             QString backup = filename + ".bak";
