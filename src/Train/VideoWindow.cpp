@@ -290,7 +290,7 @@ void VideoWindow::readVideoLayout(int pos, bool useDefault)
     // An athlete's copy made by an older GoldenCheetah lacks the newer layouts
     // (stats box, see-through, outline profile): keep it as a backup and use the new one.
     if (file.exists() && file.open(QIODevice::ReadOnly)) {
-        bool old = !file.readAll().contains("gc-rlv-layouts v5");
+        bool old = !file.readAll().contains("gc-rlv-layouts v6");
         file.close();
         if (old) {
             QString backup = filename + ".bak";
@@ -904,6 +904,13 @@ void VideoWindow::telemetryUpdate(const RealtimeData &rtd)
             p_meterWidget->Value =  rtd.getAltitude() * (metric ? 1.0 : FEET_PER_METER);
             p_meterWidget->Text = QString::number((int)p_meterWidget->Value).rightJustified(p_meterWidget->textWidth);
             p_meterWidget->AltText = (metric ? tr(" m") : tr(" feet")) + p_meterWidget->AltTextSuffix;
+        }
+        else if (p_meterWidget->Source() == QString("Calories"))
+        {
+            // Work done in kJ; for cycling 1 kJ of work is roughly 1 kcal burned
+            p_meterWidget->Value = rtd.getJoules();
+            p_meterWidget->Text = QString::number((int)round(p_meterWidget->Value)).rightJustified(p_meterWidget->textWidth);
+            p_meterWidget->AltText = tr(" kcal") + p_meterWidget->AltTextSuffix;
         }
         else if (p_meterWidget->Source() == QString("Cotacol"))
         {

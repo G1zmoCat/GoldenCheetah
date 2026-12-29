@@ -1,5 +1,5 @@
 <layouts>
-<!-- gc-rlv-layouts v5 -->
+<!-- gc-rlv-layouts v6 -->
 <layout name="Stats box - bottom left">
    <!-- Ride values in a 3 x 3 grid, no background. Colours: MainColor; A= is opacity (0-255). -->
    <meter name="Stats_bottom_left" container="Video" source="None" type="Text">
@@ -60,7 +60,7 @@
        <OutlineColor R="0" G="0" B="0" A="110" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
    </meter>
-   <meter name="Stats_bottom_left_Cotacol" container="Stats_bottom_left" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="3">
+   <meter name="Stats_bottom_left_Calories" container="Stats_bottom_left" source="Calories" type="Text" alignment="AlignLeft" textWidth="3">
        <RelativeSize Width="31.0" Height="28.0" /><RelativePosition X="83.3" Y="83.3" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="110" />
@@ -134,7 +134,7 @@
        <OutlineColor R="0" G="0" B="0" A="110" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
    </meter>
-   <meter name="Stats_bottom_right_Cotacol" container="Stats_bottom_right" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="3">
+   <meter name="Stats_bottom_right_Calories" container="Stats_bottom_right" source="Calories" type="Text" alignment="AlignLeft" textWidth="3">
        <RelativeSize Width="31.0" Height="28.0" /><RelativePosition X="83.3" Y="83.3" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="110" />
@@ -208,7 +208,7 @@
        <OutlineColor R="0" G="0" B="0" A="110" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
    </meter>
-   <meter name="Stats_top_left_Cotacol" container="Stats_top_left" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="3">
+   <meter name="Stats_top_left_Calories" container="Stats_top_left" source="Calories" type="Text" alignment="AlignLeft" textWidth="3">
        <RelativeSize Width="31.0" Height="28.0" /><RelativePosition X="83.3" Y="83.3" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="110" />
@@ -282,7 +282,7 @@
        <OutlineColor R="0" G="0" B="0" A="110" />
        <MainFont Name="Consolas" Size="64" /><AltFont Name="Consolas" Size="64" />
    </meter>
-   <meter name="Stats_top_right_Cotacol" container="Stats_top_right" source="Cotacol" type="Text" alignment="AlignLeft" textWidth="3">
+   <meter name="Stats_top_right_Calories" container="Stats_top_right" source="Calories" type="Text" alignment="AlignLeft" textWidth="3">
        <RelativeSize Width="31.0" Height="28.0" /><RelativePosition X="83.3" Y="83.3" />
        <MainColor R="170" G="200" B="235" A="190" />
        <OutlineColor R="0" G="0" B="0" A="110" />
