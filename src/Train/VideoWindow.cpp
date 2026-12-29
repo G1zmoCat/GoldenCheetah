@@ -290,7 +290,7 @@ void VideoWindow::readVideoLayout(int pos, bool useDefault)
     // An athlete's copy made by an older GoldenCheetah lacks the newer layouts
     // (stats box, see-through, outline profile): keep it as a backup and use the new one.
     if (file.exists() && file.open(QIODevice::ReadOnly)) {
-        bool old = !file.readAll().contains("gc-rlv-layouts v4");
+        bool old = !file.readAll().contains("gc-rlv-layouts v5");
         file.close();
         if (old) {
             QString backup = filename + ".bak";
@@ -932,21 +932,24 @@ void VideoWindow::telemetryUpdate(const RealtimeData &rtd)
                 p_meterWidget->AltText = tr("w") +  p_meterWidget->AltTextSuffix;
             } else {
                 p_meterWidget->Value = rtd.getSlope();
-                p_meterWidget->Text = ((-1.0 < p_meterWidget->Value && p_meterWidget->Value < 0.0) ? QString("-") : QString("")) + QString::number((int)p_meterWidget->Value).rightJustified(p_meterWidget->textWidth);
-                p_meterWidget->AltText = QString(".") + QString::number(abs((int)(p_meterWidget->Value * 10.0) - (((int) p_meterWidget->Value) * 10))) + tr("%") + p_meterWidget->AltTextSuffix;
+                // gradient without a minus sign; an arrow shows climbing or descending
+                double grade = fabs(p_meterWidget->Value);
+                p_meterWidget->Text = QString::number((int)grade).rightJustified(p_meterWidget->textWidth);
+                p_meterWidget->AltText = QString(".") + QString::number(((int)(grade * 10.0)) % 10) + tr("%") + QString(" ")
+                    + QChar(p_meterWidget->Value < -0.05 ? 0x2193 : (p_meterWidget->Value > 0.05 ? 0x2191 : 0x2192)) + p_meterWidget->AltTextSuffix;
             }
         }
         else if (p_meterWidget->Source() == QString("Distance"))
         {
             p_meterWidget->Value = rtd.getDistance() * (metric ? 1.0 : MILES_PER_KM);
             p_meterWidget->Text = QString::number((int) p_meterWidget->Value).rightJustified(p_meterWidget->textWidth);
-            p_meterWidget->AltText = QString(".") +QString::number((int)(p_meterWidget->Value * 10.0) - (((int) p_meterWidget->Value) * 10)) + (metric ? tr(" km") : tr(" mi")) + p_meterWidget->AltTextSuffix;
+            p_meterWidget->AltText = QString(".") + QString::number(((int)(p_meterWidget->Value * 100.0)) % 100).rightJustified(2, '0') + (metric ? tr(" km") : tr(" mi")) + p_meterWidget->AltTextSuffix;
         }
         else if (p_meterWidget->Source() == QString("Time"))
         {
             p_meterWidget->Value = round(rtd.value(RealtimeData::Time)/100.0)/10.0;
             p_meterWidget->Text = time_to_string(trunc(p_meterWidget->Value)).rightJustified(p_meterWidget->textWidth);
-            p_meterWidget->AltText = QString(".") + QString::number((int)(p_meterWidget->Value * 10.0) - (((int) p_meterWidget->Value) * 10)) + p_meterWidget->AltTextSuffix;
+            p_meterWidget->AltText = p_meterWidget->AltTextSuffix; // whole seconds only
         }
         else if (p_meterWidget->Source() == QString("LapTime"))
         {
