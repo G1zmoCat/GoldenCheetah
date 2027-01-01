@@ -256,6 +256,8 @@ bool VideoLayoutParser::startElement( const QString&, const QString&,
         meterWidget->m_MainFont = QFont(FontName, FontSize);
         // Set fixed width, otherwise the meter digits keep moving sideways from a thin "1" to a fat "5" 
         meterWidget->m_MainFont.setFixedPitch(true);
+        if ((i = qAttributes.index("Bold")) >= 0 && qAttributes.value(i) == QString("true"))
+            meterWidget->m_MainFont.setBold(true);
     }
     else if ((qName == "AltFont") && meterWidget)
     {
@@ -268,6 +270,8 @@ bool VideoLayoutParser::startElement( const QString&, const QString&,
             FontSize = qAttributes.value(i).toInt();
         meterWidget->m_AltFont = QFont(FontName, FontSize);
         meterWidget->m_AltFont.setFixedPitch(true);
+        if ((i = qAttributes.index("Bold")) >= 0 && qAttributes.value(i) == QString("true"))
+            meterWidget->m_AltFont.setBold(true);
     }
     else if(qName != "layouts" && qName != "Text" && qName != "AltText" && qName != "Angle" && qName != "SubRange" && qName != "Zoom" && qName != "osmURL")
     {

@@ -132,6 +132,8 @@ VideoWindow::VideoWindow(Context *context)  :
 #endif
     container = wd;
     layout->addWidget(container);
+    // fill the chart with the picture (cropping edges if needed) so overlays sit on the video
+    wd->setAspectRatioMode(Qt::KeepAspectRatioByExpanding);
 
     // Double-click the video to show it full screen (like TTS4), Esc or double-click again to return
     wd->setToolTip(tr("Double-click for full screen video, Esc to return"));
@@ -290,7 +292,7 @@ void VideoWindow::readVideoLayout(int pos, bool useDefault)
     // An athlete's copy made by an older GoldenCheetah lacks the newer layouts
     // (stats box, see-through, outline profile): keep it as a backup and use the new one.
     if (file.exists() && file.open(QIODevice::ReadOnly)) {
-        bool old = !file.readAll().contains("gc-rlv-layouts v6");
+        bool old = !file.readAll().contains("gc-rlv-layouts v7");
         file.close();
         if (old) {
             QString backup = filename + ".bak";
@@ -389,7 +391,7 @@ void VideoWindow::toggleVideoFullScreen()
         old->layout()->removeWidget(wd);
         wd->setParent(this);
         videoBox->addWidget(wd);
-        wd->setAspectRatioMode(Qt::KeepAspectRatio);
+        wd->setAspectRatioMode(Qt::KeepAspectRatioByExpanding);
         wd->show();
         old->hide();
         old->deleteLater();

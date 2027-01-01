@@ -211,8 +211,17 @@ void TextMeterWidget::paintEvent(QPaintEvent* paintevent)
 
     painter.translate(translationX, -ValueBoundingRct.y()+(m_Height/fontscale - ValueBoundingRct.height())/2);
 
-    // Write Value
-    painter.setPen(m_OutlinePen);
+    // Write Value: a dark halo underneath (OutlineColor) keeps the text readable
+    // on bright and dark video alike, then the text itself on top.
+    if (m_OutlineColor.alpha() > 0) {
+        QPen halo(m_OutlineColor);
+        halo.setWidthF(4.0 / fontscale);
+        halo.setJoinStyle(Qt::RoundJoin);
+        painter.setPen(halo);
+        painter.setBrush(Qt::NoBrush);
+        painter.drawPath(my_painterPath);
+    }
+    painter.setPen(Qt::NoPen);
     painter.setBrush(m_MainBrush);
     painter.drawPath(my_painterPath);
 }
