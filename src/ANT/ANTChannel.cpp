@@ -1109,6 +1109,7 @@ void ANTChannel::broadcastEvent(unsigned char *ant_message)
                     {
                         // FEC speed is in 0.001m/s, telemetry speed is km/h
                         parent->setSpeed(antMessage.fecSpeed * 0.0036);
+                        parent->setTrainerSpeed(antMessage.fecSpeed * 0.0036);
                     }
 
                     // FEC distance is in m, telemetry is km

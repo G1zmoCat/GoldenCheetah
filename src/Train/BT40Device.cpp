@@ -804,6 +804,7 @@ BT40Device::updateValue(const QLowEnergyCharacteristic &c, const QByteArray &val
         {
             // If "more data" is false, inst speed is present. Convert to km/h by dividing with 100.
             dynamic_cast<BT40Controller*>(parent)->setSpeed(bd.inst_speed/100.0f);
+            dynamic_cast<BT40Controller*>(parent)->setTrainerSpeed(bd.inst_speed/100.0f);
         }
     } else if (c.uuid() == s_FtmsFeatureChar_UUID) {
         quint32 features, target_settings;

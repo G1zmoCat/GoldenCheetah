@@ -47,6 +47,7 @@ RealtimeData::RealtimeData()
     latitude = longitude = altitude = 0.0;
     rf = rmv = vo2 = vco2 = tv = feo2 = 0.0;
     routeDistance = distanceRemaining = VAMValue = 0.0;
+    trainerSpeed = -1;
     trainerStatusAvailable = false;
     trainerReady = true;
     trainerRunning = true;
@@ -85,6 +86,10 @@ void RealtimeData::setHr(double hr)
 void RealtimeData::setSpeed(double speed)
 {
     this->speed = speed;
+}
+void RealtimeData::setTrainerSpeed(double speed)
+{
+    this->trainerSpeed = speed;
 }
 void RealtimeData::setJoules(double joules)
 {
@@ -294,6 +299,10 @@ double RealtimeData::getWatts() const
 double RealtimeData::getHr() const
 {
     return hr;
+}
+double RealtimeData::getTrainerSpeed() const
+{
+    return trainerSpeed;
 }
 double RealtimeData::getSpeed() const
 {

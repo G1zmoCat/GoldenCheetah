@@ -69,6 +69,9 @@ public:
 	telemetry.setWatts(watts);
     }
     void setWheelRpm(double wrpm);
+    void setTrainerSpeed(double speed) {
+        telemetry.setTrainerSpeed(speed);
+    }
     void setSpeed(double speed) {
         telemetry.setSpeed(speed);
     }
