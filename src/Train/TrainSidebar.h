@@ -54,6 +54,7 @@
 
 #include "PhysicsUtility.h"
 #include "BicycleSim.h"
+#include "BrakeDetector.h"
 
 // Status settings
 #define RT_MODE_ERGO        0x0001        // load generation modes
@@ -330,6 +331,7 @@ class TrainSidebar : public GcWindow
         bool pendingConfigChange;
 
         Bicycle bicycle;
+        BrakeDetector brakeDetector;
 
     public:
         ErgFileFormat mode;

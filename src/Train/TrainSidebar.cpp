@@ -1309,6 +1309,7 @@ void TrainSidebar::Start()       // when start button is pressed
 
         // Reset speed simulation timer.
         bicycle.resettimer();
+        brakeDetector.reset();
 
         maintainLapDistanceState();
 
@@ -1398,6 +1399,7 @@ void TrainSidebar::Start()       // when start button is pressed
 
         // Reset Speed Simulation
         bicycle.clear();
+        brakeDetector.reset();
 
         maintainLapDistanceState();
 
@@ -1892,6 +1894,7 @@ void TrainSidebar::guiUpdate()           // refreshes the telemetry
 
             // If any of the active devices is a footpod, simulated speed will not be used, as it is a treadmill
             bool deviceIsFootpod = false;
+            double trainerSpeed = -1;
             // fetch the right data from each device...
             foreach(int dev, activeDevices) {
 
@@ -1955,6 +1958,7 @@ void TrainSidebar::guiUpdate()           // refreshes the telemetry
                     rtData.setLpppb(local.getLpppb());
                     rtData.setLpppe(local.getLpppe());
                 }
+                if (local.getTrainerSpeed() >= 0) trainerSpeed = local.getTrainerSpeed();
                 if (local.getTrainerStatusAvailable())
                 {
                     rtData.setTrainerStatusAvailable(true);
@@ -1974,7 +1978,18 @@ void TrainSidebar::guiUpdate()           // refreshes the telemetry
             // and in slope mode is whatever the trainer happens to implement.
             if (useSimulatedSpeed && !deviceIsFootpod) {
                 BicycleSimState newState(rtData);
+                const double previousSpeed = bicycle.SpeedKmh();
                 SpeedDistance ret = bicycle.SampleSpeed(newState);
+
+                // The simulation only knows watts and slope. If the rider pulls the
+                // brakes the trainer's flywheel slows, so slow the simulation as well.
+                const double now = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+                const double limit = brakeDetector.update(now, trainerSpeed, previousSpeed, rtData.getWatts(), rtData.getSlope());
+                if (limit >= 0 && ret.v > limit) {
+                    bicycle.LimitSpeedKmh(limit);
+                    ret.d *= limit / ret.v;
+                    ret.v = limit;
+                }
 
                 rtData.setSpeed(ret.v);
 

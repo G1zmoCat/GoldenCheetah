@@ -81,6 +81,7 @@ public:
     void setHr(double hr);
     void setTime(long time);
     void setSpeed(double speed);
+    void setTrainerSpeed(double speed); // flywheel speed reported by a smart trainer
     void setWbal(double speed);
     void setVirtualSpeed(double speed);
     void setWheelRpm(double wheelRpm, bool fMarkTimeSample = false);
@@ -174,6 +175,7 @@ public:
     double getHr() const;
     long getTime() const;
     double getSpeed() const;
+    double getTrainerSpeed() const;     // km/h, or -1 when not reported
     double getWbal() const;
     double getJoules() const;
     double getVirtualSpeed() const;
@@ -292,6 +294,7 @@ private:
     double avgWatts, avgSpeed, avgCadence, avgHeartRate;
     double avgWattsLap, avgSpeedLap, avgCadenceLap, avgHeartRateLap;
 
+    double trainerSpeed;
     bool trainerStatusAvailable;
     bool trainerReady;
     bool trainerRunning;

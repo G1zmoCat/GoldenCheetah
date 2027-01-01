@@ -173,6 +173,12 @@ public:
     const BicycleWheel &FrontWheel() const { return m_frontWheel; }
     const BicycleWheel &RearWheel() const { return m_rearWheel; }
 
+    // Current speed in km/h.
+    double SpeedKmh() const { return m_Velocity * 3.6; }
+
+    // Slow down to at most this speed in km/h, e.g. when the rider brakes.
+    void LimitSpeedKmh(double kmh) { if (m_Velocity > kmh / 3.6) m_Velocity = kmh / 3.6; }
+
     // Reset timer. This forces next sample to use 0.1s as its dt.
     void resettimer()
     {

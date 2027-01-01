@@ -651,6 +651,7 @@ public:
         }
     }
 
+    void setTrainerSpeed(double x) { telemetry.setTrainerSpeed(x); }
     void setSpeed(double x)
     {
         telemetry.setSpeed(x);
