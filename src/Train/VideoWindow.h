@@ -336,6 +336,8 @@ class VideoWindow : public GcChartWindow
         QList<CotacolSegment> cotacolSegments;
         double cotacolTotal;
         bool profileHidden = false;
+        MeterWidget *pausedLabel = nullptr; // big PAUSED sign over the video
+        void updatePausedLabel(bool rebuild = false);
         QWidget *fsWindow = nullptr;   // full screen video window, when active
         QBoxLayout *videoBox = nullptr; // chart layout holding the video
         const void *cotacolErgFile;

@@ -330,6 +330,45 @@ void VideoWindow::readVideoLayout(int pos, bool useDefault)
     }
 }
 
+// Meters keep showing live speed and power while a ride is paused, so without a
+// sign a paused ride looks like a frozen video (full screen hides the play button).
+class PausedMeterWidget : public TextMeterWidget
+{
+  public:
+    explicit PausedMeterWidget(QWidget *video) : TextMeterWidget("Paused", video)
+    {
+        m_VideoContainer = video;
+        m_MainColor = QColor(255,255,255,255);
+        m_OutlineColor = QColor(0,0,0,220);
+        m_MainFont.setBold(true);
+        m_AltFont.setBold(true);
+        alignment = Qt::AlignHCenter;
+        textWidth = 0;
+        Text = QObject::tr("PAUSED");
+        AltText = QObject::tr("  pedal to go on");
+        SetRelativeSize(50.0, 12.0);
+        SetRelativePos(50.0, 40.0);
+    }
+};
+
+void VideoWindow::updatePausedLabel(bool rebuild)
+{
+    if (!container) return;
+
+    const bool show = (state == PlaybackState::Paused) && isVisible();
+    if (pausedLabel && (rebuild || !show)) {
+        pausedLabel->hide();
+        pausedLabel->deleteLater();
+        pausedLabel = nullptr;
+    }
+    if (!show) return;
+
+    if (!pausedLabel) pausedLabel = new PausedMeterWidget(container);
+    pausedLabel->AdjustSizePos();
+    pausedLabel->show();
+    pausedLabel->raise();
+}
+
 void VideoWindow::showMeters()
 {
     foreach(MeterWidget* p_meterWidget , m_metersWidget)
@@ -353,6 +392,7 @@ void VideoWindow::resizeEvent(QResizeEvent * )
 
     foreach(MeterWidget* p_meterWidget , m_metersWidget)
         p_meterWidget->AdjustSizePos();
+    if (pausedLabel) pausedLabel->AdjustSizePos();
     prevPosition = mapToGlobal(pos());
 }
 
@@ -410,6 +450,7 @@ void VideoWindow::videoFullScreenChanged()
         readVideoLayout(videoLayout());
         if (state == PlaybackState::Playing || state == PlaybackState::Paused) showMeters();
         foreach(MeterWidget* p_meterWidget , m_metersWidget) p_meterWidget->raise();
+        updatePausedLabel(true);
         prevPosition = mapToGlobal(pos());
     });
 }
@@ -544,6 +585,7 @@ void VideoWindow::showEvent(QShowEvent *event)
     if (init  && (state == PlaybackState::Playing || state == PlaybackState::Paused)) {
         foreach(MeterWidget* p_meterWidget , m_metersWidget)
             if (!(profileHidden && (dynamic_cast<ElevationMeterWidget*>(p_meterWidget) || dynamic_cast<ElevationZoomedMeterWidget*>(p_meterWidget)))) p_meterWidget->show();
+        updatePausedLabel();
     }
 }
 
@@ -553,6 +595,7 @@ void VideoWindow::hideEvent(QHideEvent *event)
     if (init) {
         foreach(MeterWidget* p_meterWidget , m_metersWidget)
             p_meterWidget->hide();
+        if (pausedLabel) pausedLabel->hide();
     }
 }
 
@@ -682,6 +725,7 @@ void VideoWindow::startPlayback()
     }
 
     state = PlaybackState::Playing;
+    updatePausedLabel();
 
     showMeters();
 
@@ -720,6 +764,7 @@ void VideoWindow::stopPlayback()
     // 2.) Let everyone know we're now officially not running,
     //     even before we actually call video stop.
     state = PlaybackState::None;
+    updatePausedLabel();
 
     // 3.) Tell all the widgets to stop, and tell them to hide.
     //     The hide means they will no longer see paint.
@@ -752,6 +797,7 @@ void VideoWindow::pausePlayback()
         return;
 
     state = PlaybackState::Paused;
+    updatePausedLabel();
 
 #ifdef GC_VIDEO_VLC
     if (!m) return; // ignore if no media selected
@@ -789,6 +835,7 @@ void VideoWindow::resumePlayback()
 #endif
 
     state = PlaybackState::Playing;
+    updatePausedLabel();
 }
 
 void VideoWindow::telemetryUpdate(const RealtimeData &rtd)

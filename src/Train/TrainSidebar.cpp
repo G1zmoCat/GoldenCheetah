@@ -1339,6 +1339,7 @@ void TrainSidebar::Start()       // when start button is pressed
         session_elapsed_msec += session_time.elapsed();
         lap_elapsed_msec += lap_time.elapsed();
         setStatusFlags(RT_PAUSED);
+        pedalResume.reset();
         //foreach(int dev, activeDevices) Devices[dev].controller->pause();
         //gui_timer->stop();
         if (status & RT_RECORDING) disk_timer->stop();
@@ -1998,6 +1999,10 @@ void TrainSidebar::guiUpdate()           // refreshes the telemetry
             } else {
                 distanceTick = displaySpeed / (5 * 3600); // assumes 200ms refreshrate
             }
+
+            // Like TTS4, start pedaling again and a paused ride carries on
+            if ((status&RT_RUNNING) && (status&RT_PAUSED) && pedalResume.update(rtData.getCadence(), rtData.getWatts()))
+                Start(); // un-pauses
 
             // only update time & distance if actively running (not just connected, and not running but paused)
             if ((status&RT_RUNNING) && ((status&RT_PAUSED) == 0)) {
